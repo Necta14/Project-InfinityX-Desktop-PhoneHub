@@ -1,0 +1,10 @@
+build/
+*.keystore
+!android/debug.keystore
+*.jks
+local.properties
+.gradle/
+target/
+
+.env*
+*.pem

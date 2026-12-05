@@ -1,0 +1,8 @@
+post_install() {
+  echo "==> Phone Hub: start the service as your user (not with sudo):"
+  echo "    systemctl --user daemon-reload; systemctl --user enable --now phonehub.service"
+  echo "==> Firewall: sudo ufw allow 1714:1764/tcp; sudo ufw allow 1714:1764/udp"
+}
+post_upgrade() {
+  echo "==> Phone Hub: systemctl --user daemon-reload; systemctl --user restart phonehub.service"
+}

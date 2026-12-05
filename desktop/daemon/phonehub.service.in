@@ -1,0 +1,21 @@
+# Phone Hub: the daemon (fork of kdeconnectd) as a systemd --user service.
+# Starts with the graphical session (graphical-session.target) and through D-Bus activation.
+[Unit]
+Description=Phone Hub daemon (fork KDE Connect)
+Documentation=https://github.com/Necta14/Project-InfinityX-Desktop-PhoneHub
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.kde.kdeconnect
+ExecStart=@kdeconnectd_prefix@kdeconnectd
+Restart=on-failure
+RestartSec=3
+Slice=app.slice
+MemoryMax=768M
+TasksMax=256
+Nice=-2
+
+[Install]
+WantedBy=graphical-session.target

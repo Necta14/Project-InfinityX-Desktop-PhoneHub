@@ -1,0 +1,42 @@
+# Phone Hub: KDE Connect fork (desktop daemon). Source: https://github.com/Necta14/Project-InfinityX-Desktop-PhoneHub (desktop/ folder).
+# Build: copy this folder (PKGBUILD + phonehub.install) somewhere, run `makepkg -f`,
+# then install with: sudo pacman -U phonehub-*.pkg.tar.zst
+pkgname=phonehub
+pkgver=26.08.3.r1
+pkgrel=1
+pkgdesc='Phone Hub: KDE Connect fork (systemd --user daemon, fast transfer, phone app casting)'
+arch=(x86_64)
+url='https://github.com/Necta14/Project-InfinityX-Desktop-PhoneHub'
+license=(GPL-2.0-only GPL-3.0-only)
+depends=(dbus glib2 glibc kconfig kcoreaddons kcrash kdbusaddons kdeclarative kguiaddons ki18n kio kirigami
+         kirigami-addons kitemmodels kjobwidgets knotifications kpeople kservice kstatusnotifieritem kwindowsystem
+         libei libevdev libfakekey libx11 libxkbcommon libxtst modemmanager-qt openssl pulseaudio-qt
+         qqc2-desktop-style qt6-base qt6-connectivity qt6-declarative qt6-multimedia solid wayland
+         android-tools scrcpy)
+makedepends=(git extra-cmake-modules ninja qt6-tools wayland-protocols)
+provides=(kdeconnect)
+conflicts=(kdeconnect)
+install=phonehub.install
+source=("phonehub::git+https://github.com/Necta14/Project-InfinityX-Desktop-PhoneHub.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/phonehub"
+  # Upstream base version (kdeconnect-kde 26.08.3) + commit count and short hash of this fork
+  printf "26.08.3.r%s.g%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
+
+build() {
+  cmake -B build -S "$srcdir/phonehub/desktop" -G Ninja \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib \
+    -DBUILD_TESTING=OFF \
+    -DPHONEHUB_SYSTEMD=ON
+  # -j4 keeps memory use moderate on machines with little RAM
+  cmake --build build -j4
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

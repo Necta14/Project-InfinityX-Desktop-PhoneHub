@@ -1,0 +1,14 @@
+# The Phone Hub window itself is provided by the Project InfinityX Desktop shell
+# (https://github.com/Necta14/Project-InfinityX-Desktop); this entry just opens it.
+[Desktop Entry]
+Type=Application
+Name=Phone Hub
+GenericName=Your phone on the laptop
+Comment=Notifications, phone apps in windows, files, sound and calls
+Exec=sh -c 'exec "${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/infinityx/scripts/phonehub/toggle.sh" open'
+Icon=phonehub
+Terminal=false
+Categories=Utility;
+Keywords=phone;android;kde connect;scrcpy;calls;files;
+StartupWMClass=phonehub
+StartupNotify=false

@@ -66,6 +66,7 @@ Never commit a keystore (`.gitignore` already excludes `*.keystore`, `*.jks`, `*
 
 - With the repository secrets `PHONEHUB_KEYSTORE_B64` (the keystore file, base64-encoded) and `PHONEHUB_KEYSTORE_PASSWORD`, it builds a signed **release** APK.
 - Without them (for example in a fork), it builds a **debug** APK instead, so the workflow still succeeds.
+- Pushing a version tag (`v1.37.3`, ...) also publishes the signed APK as a GitHub release. Without the signing secrets the release step fails on purpose: a debug-signed APK is never published.
 
 ## Build and install the desktop daemon
 

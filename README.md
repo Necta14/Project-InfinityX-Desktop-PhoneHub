@@ -37,6 +37,10 @@ Only what the source shows:
 - Android 7.0 or newer (minSdk 24). The Material 3 expressive theme uses dynamic colours where the system provides them.
 - Desktop: Qt 6, KDE Frameworks 6 and the other libraries listed in `packaging/arch/PKGBUILD`; systemd for the user service (optional, see below).
 
+## Get the Android app
+
+Download the latest `PhoneHub-<version>.apk` from the [Releases page](https://github.com/Necta14/Project-InfinityX-Desktop-PhoneHub/releases) and install it on the phone. It installs next to the stock KDE Connect app and is signed with the project's release key; the SHA-256 of each file is in its release notes.
+
 ## Build the Android app
 
 JDK 21 is what CI uses (the code targets Java 11). No Android Studio is needed; the Gradle wrapper downloads Gradle.
